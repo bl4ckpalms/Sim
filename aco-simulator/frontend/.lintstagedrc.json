@@ -1,0 +1,10 @@
+{
+  "*.{ts,tsx}": [
+    "eslint --config .eslintrc.healthcare.cjs --fix",
+    "prettier --write",
+    "jest --bail --findRelatedTests --passWithNoTests"
+  ],
+  "*.{json,css,md}": [
+    "prettier --write"
+  ]
+}

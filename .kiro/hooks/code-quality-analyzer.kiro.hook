@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "name": "Code Quality Analyzer",
+  "description": "Monitors source code files for changes and provides automated code quality analysis including code smells, design patterns, best practices, readability, maintainability, and performance optimization suggestions",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.py",
+      "**/*.java",
+      "**/*.cs",
+      "**/*.cpp",
+      "**/*.c",
+      "**/*.h",
+      "**/*.hpp",
+      "**/*.go",
+      "**/*.rs",
+      "**/*.php",
+      "**/*.rb",
+      "**/*.swift",
+      "**/*.kt",
+      "C:\\Users\\Public\\Documents\\PaymentSim"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the modified code files for potential improvements. Focus on:\n\n1. **Code Smells**: Identify long methods, large classes, duplicate code, complex conditionals, and other maintainability issues\n2. **Design Patterns**: Suggest appropriate design patterns that could improve code structure and maintainability\n3. **Best Practices**: Check for adherence to language-specific best practices, naming conventions, and coding standards\n4. **Readability**: Evaluate code clarity, commenting, variable naming, and overall comprehensibility\n5. **Maintainability**: Assess code organization, modularity, coupling, and cohesion\n6. **Performance**: Identify potential performance bottlenecks, inefficient algorithms, or resource usage issues\n\nFor each issue found, provide:\n- Clear description of the problem\n- Specific location (file and line if possible)\n- Concrete suggestion for improvement\n- Brief explanation of why the change would be beneficial\n\nMaintain the existing functionality while suggesting improvements. Prioritize suggestions that have the highest impact on code quality and maintainability."
+  }
+}

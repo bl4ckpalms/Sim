@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🏥 Running healthcare code quality checks..."
+
+# Type checking first (fastest failure)
+echo "📋 Type checking..."
+npm run type-check
+
+# Run lint-staged for healthcare code quality
+echo "🔍 Running linting and formatting..."
+npx lint-staged
+
+# Security audit check
+echo "🔒 Security audit..."
+npm audit --audit-level moderate
+
+# Additional security linting
+echo "🛡️  Security-focused linting..."
+npm run lint:security
+
+echo "✅ All healthcare code quality checks passed!"
