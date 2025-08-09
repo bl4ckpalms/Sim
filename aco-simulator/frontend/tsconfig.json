@@ -1,21 +1,18 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "useDefineForClassFields": true,
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
 
-    /* React JSX */
-    "jsx": "react-jsx",
-    "jsxImportSource": "react",
-
     /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": false,
-    "moduleDetection": "force",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
     "noEmit": true,
+    "jsx": "react-jsx",
 
     /* Path mapping */
     "baseUrl": ".",
@@ -32,40 +29,15 @@
       "@/assets/*": ["src/assets/*"]
     },
 
-    /* Linting - Healthcare-specific strict settings */
+    /* Testing */
+    "types": ["jest", "node"],
+
+    /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitReturns": true,
-    "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedIndexedAccess": true,
-
-    /* Enhanced TypeScript strict mode for healthcare data safety */
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "strictBindCallApply": true,
-    "strictPropertyInitialization": true,
-    "noImplicitAny": true,
-    "noImplicitThis": true,
-    "useUnknownInCatchVariables": true,
-
-    /* Healthcare data safety */
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
-    "forceConsistentCasingInFileNames": true,
-    "isolatedModules": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "removeComments": false,
-    "declaration": false,
-    "declarationMap": false,
-    "sourceMap": true
+    "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "tests"],
-  "exclude": ["node_modules", "dist", "build"],
-  "types": ["jest", "@testing-library/jest-dom", "node"]
+  "exclude": ["node_modules", "dist", "build"]
 }

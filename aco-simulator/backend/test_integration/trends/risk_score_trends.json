@@ -1,0 +1,59 @@
+{
+  "historical_trends": [
+    {
+      "year": 2020,
+      "mean_risk_score": 1.0596246369535178,
+      "median_risk_score": 1.051796213720777,
+      "std_risk_score": 0.14041331518835265,
+      "hcc_coding_intensity": 1.0
+    },
+    {
+      "year": 2021,
+      "mean_risk_score": 1.0699141701476933,
+      "median_risk_score": 1.064922657649301,
+      "std_risk_score": 0.1344544847980577,
+      "hcc_coding_intensity": 1.0
+    },
+    {
+      "year": 2022,
+      "mean_risk_score": 1.0794450272107812,
+      "median_risk_score": 1.0706192596013315,
+      "std_risk_score": 0.1395008596340119,
+      "hcc_coding_intensity": 1.0
+    },
+    {
+      "year": 2023,
+      "mean_risk_score": 1.0751855640099128,
+      "median_risk_score": 1.078649162068683,
+      "std_risk_score": 0.13509070283254898,
+      "hcc_coding_intensity": 1.0
+    }
+  ],
+  "trend_statistics": {
+    "annual_growth_rate": 0.004871338255603819,
+    "volatility": 0.006914961336162984,
+    "trend_direction": "stable",
+    "r_squared": 0.7201129195464577,
+    "p_value": 0.1514053267039337,
+    "trend_slope": 0.005621363823227287
+  },
+  "risk_categories": {
+    "low_risk": {
+      "percentage": 0.25,
+      "average_score": 0.85
+    },
+    "moderate_risk": {
+      "percentage": 0.5,
+      "average_score": 1.05
+    },
+    "high_risk": {
+      "percentage": 0.2,
+      "average_score": 1.35
+    },
+    "very_high_risk": {
+      "percentage": 0.05,
+      "average_score": 1.85
+    }
+  },
+  "coding_intensity": 1.0
+}

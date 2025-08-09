@@ -1,0 +1,65 @@
+{
+  "historical_trends": [
+    {
+      "year": 2020,
+      "mean_savings_rate": 0.016759691027276064,
+      "median_savings_rate": 0.020437969996075823,
+      "std_savings_rate": 0.07391146972944945,
+      "positive_savings_rate": 0.5938189845474614,
+      "shared_savings_rate": 0.0
+    },
+    {
+      "year": 2021,
+      "mean_savings_rate": 0.028059714015677587,
+      "median_savings_rate": 0.029280506637738325,
+      "std_savings_rate": 0.07659421027795048,
+      "positive_savings_rate": 0.6401766004415012,
+      "shared_savings_rate": 0.0
+    },
+    {
+      "year": 2022,
+      "mean_savings_rate": 0.021989569714336778,
+      "median_savings_rate": 0.023337704162795663,
+      "std_savings_rate": 0.07709263603108056,
+      "positive_savings_rate": 0.6070640176600441,
+      "shared_savings_rate": 0.0
+    },
+    {
+      "year": 2023,
+      "mean_savings_rate": 0.03166742236733393,
+      "median_savings_rate": 0.03375974485368893,
+      "std_savings_rate": 0.07557737797788679,
+      "positive_savings_rate": 0.6578366445916115,
+      "shared_savings_rate": 0.0
+    }
+  ],
+  "trend_statistics": {
+    "annual_growth_rate": 0.23627637166036441,
+    "volatility": 0.2317425020168473,
+    "trend_direction": "increasing",
+    "r_squared": 0.5737488674301479,
+    "p_value": 0.24253787723074716,
+    "trend_slope": 0.0038653049718832774
+  },
+  "contract_analysis": {
+    "ACO_REACH_PROFESSIONAL": {
+      "mean_expenditure": 11221.746960450786,
+      "mean_quality": 80.905813671405,
+      "mean_savings_rate": 0.024709955126076506,
+      "aco_count": 601
+    },
+    "MSSP_BASIC_E": {
+      "mean_expenditure": 11336.745196570771,
+      "mean_quality": 80.58366583116707,
+      "mean_savings_rate": 0.027072398706670293,
+      "aco_count": 620
+    },
+    "MSSP_ENHANCED": {
+      "mean_expenditure": 11239.430504615753,
+      "mean_quality": 79.79208121651787,
+      "mean_savings_rate": 0.021953024819876935,
+      "aco_count": 591
+    }
+  },
+  "success_rate": 0.6247240618101546
+}

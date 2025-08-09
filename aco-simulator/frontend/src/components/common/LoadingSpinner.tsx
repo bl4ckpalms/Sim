@@ -41,23 +41,32 @@ const LoadingMessage = styled(Typography)(({ theme }) => ({
  */
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 40,
-  message = 'Loading healthcare data...',
+  message = 'Loading...',
   fullScreen = false,
   className,
 }) => {
+  const displayMessage = message || 'Loading...';
+  
   return (
-    <LoadingContainer fullScreen={fullScreen} className={className}>
+    <LoadingContainer
+      fullScreen={fullScreen}
+      className={className}
+      {...(fullScreen && { 'data-testid': 'loading-overlay' })}
+    >
       <CircularProgress
         size={size}
-        aria-label={message}
         aria-busy="true"
-        aria-live="polite"
+        role="progressbar"
       />
-      {message && (
-        <LoadingMessage variant="body2" role="status">
-          {message}
-        </LoadingMessage>
-      )}
+      <LoadingMessage
+        variant="body2"
+        role="status"
+        aria-label={displayMessage}
+        aria-live="polite"
+        aria-busy="true"
+      >
+        {displayMessage}
+      </LoadingMessage>
     </LoadingContainer>
   );
 };

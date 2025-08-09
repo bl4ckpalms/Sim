@@ -30,7 +30,7 @@ const StyledAlert = styled(Alert)(({ theme }) => ({
   },
 }));
 
-const AlertContainer = styled(Box)(({ theme }) => ({
+const AlertContainer = styled(Box)(() => ({
   width: '100%',
 }));
 
@@ -86,6 +86,10 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({
       <CloseIcon fontSize="inherit" />
     </IconButton>
   ) : action;
+
+  if (!isOpen) {
+    return null;
+  }
 
   return (
     <AlertContainer className={className}>

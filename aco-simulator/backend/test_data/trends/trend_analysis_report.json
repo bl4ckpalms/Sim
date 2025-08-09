@@ -1,0 +1,417 @@
+{
+  "metadata": {
+    "analysis_date": "2025-08-09T17:48:10.498949",
+    "start_year": 2020,
+    "end_year": 2023,
+    "data_years": 4,
+    "total_acos_analyzed": 1812
+  },
+  "expenditure_trends": {
+    "historical_trends": [
+      {
+        "year": 2020,
+        "mean_expenditure": 10952.902751361531,
+        "median_expenditure": 10947.517967260314,
+        "std_expenditure": 1396.708908559667,
+        "p25_expenditure": 9976.575876080165,
+        "p75_expenditure": 11942.143242221364,
+        "min_expenditure": 8000.0,
+        "max_expenditure": 15649.643623236629
+      },
+      {
+        "year": 2021,
+        "mean_expenditure": 11126.279858074478,
+        "median_expenditure": 11089.123954581033,
+        "std_expenditure": 1474.417222385281,
+        "p25_expenditure": 10137.123797740356,
+        "p75_expenditure": 12169.201018736629,
+        "min_expenditure": 8000.0,
+        "max_expenditure": 16000.0
+      },
+      {
+        "year": 2022,
+        "mean_expenditure": 11427.453249864366,
+        "median_expenditure": 11388.251847679789,
+        "std_expenditure": 1483.2956174860824,
+        "p25_expenditure": 10434.24356522085,
+        "p75_expenditure": 12475.908366008149,
+        "min_expenditure": 8000.0,
+        "max_expenditure": 16000.0
+      },
+      {
+        "year": 2023,
+        "mean_expenditure": 11560.815295959472,
+        "median_expenditure": 11575.18008358306,
+        "std_expenditure": 1478.8579325003582,
+        "p25_expenditure": 10419.099782343867,
+        "p75_expenditure": 12593.715423801077,
+        "min_expenditure": 8000.0,
+        "max_expenditure": 15157.081475225099
+      }
+    ],
+    "trend_statistics": {
+      "annual_growth_rate": 0.018168703745361947,
+      "volatility": 0.021307497960459137,
+      "trend_direction": "stable",
+      "r_squared": 0.9793109061401446,
+      "p_value": 0.010398612500905902,
+      "trend_slope": 212.49110255837093
+    },
+    "forecast": {
+      "forecast_values": [
+        11748.071719363332,
+        11900.540230885148,
+        12033.001212053001
+      ],
+      "confidence_intervals": [
+        [
+          11683.293841171788,
+          11812.849597554876
+        ],
+        [
+          11835.762352693604,
+          11965.318109076692
+        ],
+        [
+          11968.223333861457,
+          12097.779090244545
+        ]
+      ],
+      "model_r_squared": 0.9810473312363808
+    },
+    "regional_analysis": {
+      "01": {
+        "mean_expenditure": 11146.832207912314,
+        "mean_quality": 80.25876343825936,
+        "mean_savings_rate": 0.029915816696454895,
+        "aco_count": 334
+      },
+      "06": {
+        "mean_expenditure": 11327.485285346036,
+        "mean_quality": 80.94277562906078,
+        "mean_savings_rate": 0.027416550965433887,
+        "aco_count": 339
+      },
+      "17": {
+        "mean_expenditure": 11260.373533943617,
+        "mean_quality": 79.85430745557689,
+        "mean_savings_rate": 0.023677196970346343,
+        "aco_count": 383
+      },
+      "25": {
+        "mean_expenditure": 11254.659573300281,
+        "mean_quality": 80.75500430210238,
+        "mean_savings_rate": 0.02162317305781656,
+        "aco_count": 395
+      },
+      "36": {
+        "mean_expenditure": 11341.225233251174,
+        "mean_quality": 80.373774097932,
+        "mean_savings_rate": 0.021368959961431094,
+        "aco_count": 361
+      }
+    },
+    "growth_rate": 0.018168703745361947,
+    "volatility": 0.021307497960459137
+  },
+  "quality_trends": {
+    "historical_trends": [
+      {
+        "year": 2020,
+        "mean_quality": 78.12175818062235,
+        "median_quality": 77.87575137083243,
+        "std_quality": 7.504948240548577,
+        "p25_quality": 72.6916956207381,
+        "p75_quality": 83.73149095064922,
+        "quality_improvement_rate": 0.02
+      },
+      {
+        "year": 2021,
+        "mean_quality": 79.56209727616589,
+        "median_quality": 79.32343487007061,
+        "std_quality": 7.90733222311955,
+        "p25_quality": 73.86773012513883,
+        "p75_quality": 85.40651449454117,
+        "quality_improvement_rate": 0.02
+      },
+      {
+        "year": 2022,
+        "mean_quality": 81.43894829591072,
+        "median_quality": 81.03046087878793,
+        "std_quality": 7.765849948094189,
+        "p25_quality": 76.10399367806063,
+        "p75_quality": 86.89324378622426,
+        "quality_improvement_rate": 0.02
+      },
+      {
+        "year": 2023,
+        "mean_quality": 82.60652699961904,
+        "median_quality": 82.38883862593913,
+        "std_quality": 7.544808084210024,
+        "p25_quality": 77.44271710637553,
+        "p75_quality": 88.39041642424563,
+        "quality_improvement_rate": 0.02
+      }
+    ],
+    "trend_statistics": {
+      "annual_growth_rate": 0.01878087815035978,
+      "volatility": 0.02138701921224491,
+      "trend_direction": "stable",
+      "r_squared": 0.9928829537468349,
+      "p_value": 0.0035648773016705437,
+      "trend_slope": 1.5331157476734885
+    },
+    "forecast": {
+      "forecast_values": [
+        84.26512205726294,
+        85.79823780493643,
+        87.33135355260993
+      ],
+      "model_r_squared": 0.9928829537468349
+    },
+    "quality_breakdown": {
+      "preventive_care": {
+        "improvement_rate": 0.03,
+        "current_score": 85
+      },
+      "chronic_care": {
+        "improvement_rate": 0.025,
+        "current_score": 82
+      },
+      "patient_experience": {
+        "improvement_rate": 0.02,
+        "current_score": 78
+      },
+      "safety": {
+        "improvement_rate": 0.035,
+        "current_score": 88
+      }
+    },
+    "improvement_rate": 0.01878087815035978
+  },
+  "savings_trends": {
+    "historical_trends": [
+      {
+        "year": 2020,
+        "mean_savings_rate": 0.016759691027276064,
+        "median_savings_rate": 0.020437969996075823,
+        "std_savings_rate": 0.07391146972944945,
+        "positive_savings_rate": 0.5938189845474614,
+        "shared_savings_rate": 0.0
+      },
+      {
+        "year": 2021,
+        "mean_savings_rate": 0.028059714015677587,
+        "median_savings_rate": 0.029280506637738325,
+        "std_savings_rate": 0.07659421027795048,
+        "positive_savings_rate": 0.6401766004415012,
+        "shared_savings_rate": 0.0
+      },
+      {
+        "year": 2022,
+        "mean_savings_rate": 0.021989569714336778,
+        "median_savings_rate": 0.023337704162795663,
+        "std_savings_rate": 0.07709263603108056,
+        "positive_savings_rate": 0.6070640176600441,
+        "shared_savings_rate": 0.0
+      },
+      {
+        "year": 2023,
+        "mean_savings_rate": 0.03166742236733393,
+        "median_savings_rate": 0.03375974485368893,
+        "std_savings_rate": 0.07557737797788679,
+        "positive_savings_rate": 0.6578366445916115,
+        "shared_savings_rate": 0.0
+      }
+    ],
+    "trend_statistics": {
+      "annual_growth_rate": 0.23627637166036441,
+      "volatility": 0.2317425020168473,
+      "trend_direction": "increasing",
+      "r_squared": 0.5737488674301479,
+      "p_value": 0.24253787723074716,
+      "trend_slope": 0.0038653049718832774
+    },
+    "contract_analysis": {
+      "ACO_REACH_PROFESSIONAL": {
+        "mean_expenditure": 11221.746960450786,
+        "mean_quality": 80.905813671405,
+        "mean_savings_rate": 0.024709955126076506,
+        "aco_count": 601
+      },
+      "MSSP_BASIC_E": {
+        "mean_expenditure": 11336.745196570771,
+        "mean_quality": 80.58366583116707,
+        "mean_savings_rate": 0.027072398706670293,
+        "aco_count": 620
+      },
+      "MSSP_ENHANCED": {
+        "mean_expenditure": 11239.430504615753,
+        "mean_quality": 79.79208121651787,
+        "mean_savings_rate": 0.021953024819876935,
+        "aco_count": 591
+      }
+    },
+    "success_rate": 0.6247240618101546
+  },
+  "risk_score_trends": {
+    "historical_trends": [
+      {
+        "year": 2020,
+        "mean_risk_score": 1.0596246369535178,
+        "median_risk_score": 1.051796213720777,
+        "std_risk_score": 0.14041331518835265,
+        "hcc_coding_intensity": 1.0
+      },
+      {
+        "year": 2021,
+        "mean_risk_score": 1.0699141701476933,
+        "median_risk_score": 1.064922657649301,
+        "std_risk_score": 0.1344544847980577,
+        "hcc_coding_intensity": 1.0
+      },
+      {
+        "year": 2022,
+        "mean_risk_score": 1.0794450272107812,
+        "median_risk_score": 1.0706192596013315,
+        "std_risk_score": 0.1395008596340119,
+        "hcc_coding_intensity": 1.0
+      },
+      {
+        "year": 2023,
+        "mean_risk_score": 1.0751855640099128,
+        "median_risk_score": 1.078649162068683,
+        "std_risk_score": 0.13509070283254898,
+        "hcc_coding_intensity": 1.0
+      }
+    ],
+    "trend_statistics": {
+      "annual_growth_rate": 0.004871338255603819,
+      "volatility": 0.006914961336162984,
+      "trend_direction": "stable",
+      "r_squared": 0.7201129195464577,
+      "p_value": 0.1514053267039337,
+      "trend_slope": 0.005621363823227287
+    },
+    "risk_categories": {
+      "low_risk": {
+        "percentage": 0.25,
+        "average_score": 0.85
+      },
+      "moderate_risk": {
+        "percentage": 0.5,
+        "average_score": 1.05
+      },
+      "high_risk": {
+        "percentage": 0.2,
+        "average_score": 1.35
+      },
+      "very_high_risk": {
+        "percentage": 0.05,
+        "average_score": 1.85
+      }
+    },
+    "coding_intensity": 1.0
+  },
+  "correlation_analysis": {
+    "PER_CAPITA_EXPENDITURE_vs_QUALITY_SCORE": {
+      "correlation": 0.028638908583921607,
+      "strength": "weak",
+      "significance": "weak"
+    },
+    "PER_CAPITA_EXPENDITURE_vs_SAVINGS_RATE": {
+      "correlation": 0.02858522071845424,
+      "strength": "weak",
+      "significance": "weak"
+    },
+    "PER_CAPITA_EXPENDITURE_vs_AVERAGE_RISK_SCORE": {
+      "correlation": 0.00015064671826322228,
+      "strength": "weak",
+      "significance": "weak"
+    },
+    "QUALITY_SCORE_vs_SAVINGS_RATE": {
+      "correlation": 0.040152412464439444,
+      "strength": "weak",
+      "significance": "weak"
+    },
+    "QUALITY_SCORE_vs_AVERAGE_RISK_SCORE": {
+      "correlation": -0.04063827200380507,
+      "strength": "weak",
+      "significance": "weak"
+    },
+    "SAVINGS_RATE_vs_AVERAGE_RISK_SCORE": {
+      "correlation": -0.012274279614682379,
+      "strength": "weak",
+      "significance": "weak"
+    }
+  },
+  "forecast_summary": {
+    "expenditure_forecast": {
+      "2024": 12000,
+      "2025": 12300,
+      "2026": 12600
+    },
+    "quality_forecast": {
+      "2024": 87,
+      "2025": 89,
+      "2026": 91
+    },
+    "savings_forecast": {
+      "2024": 0.035,
+      "2025": 0.04,
+      "2026": 0.045
+    }
+  },
+  "regional_analysis": {
+    "01": {
+      "mean_expenditure": 11146.832207912314,
+      "mean_quality": 80.25876343825936,
+      "mean_savings_rate": 0.029915816696454895,
+      "aco_count": 334
+    },
+    "06": {
+      "mean_expenditure": 11327.485285346036,
+      "mean_quality": 80.94277562906078,
+      "mean_savings_rate": 0.027416550965433887,
+      "aco_count": 339
+    },
+    "17": {
+      "mean_expenditure": 11260.373533943617,
+      "mean_quality": 79.85430745557689,
+      "mean_savings_rate": 0.023677196970346343,
+      "aco_count": 383
+    },
+    "25": {
+      "mean_expenditure": 11254.659573300281,
+      "mean_quality": 80.75500430210238,
+      "mean_savings_rate": 0.02162317305781656,
+      "aco_count": 395
+    },
+    "36": {
+      "mean_expenditure": 11341.225233251174,
+      "mean_quality": 80.373774097932,
+      "mean_savings_rate": 0.021368959961431094,
+      "aco_count": 361
+    }
+  },
+  "contract_type_analysis": {
+    "ACO_REACH_PROFESSIONAL": {
+      "mean_expenditure": 11221.746960450786,
+      "mean_quality": 80.905813671405,
+      "mean_savings_rate": 0.024709955126076506,
+      "aco_count": 601
+    },
+    "MSSP_BASIC_E": {
+      "mean_expenditure": 11336.745196570771,
+      "mean_quality": 80.58366583116707,
+      "mean_savings_rate": 0.027072398706670293,
+      "aco_count": 620
+    },
+    "MSSP_ENHANCED": {
+      "mean_expenditure": 11239.430504615753,
+      "mean_quality": 79.79208121651787,
+      "mean_savings_rate": 0.021953024819876935,
+      "aco_count": 591
+    }
+  }
+}

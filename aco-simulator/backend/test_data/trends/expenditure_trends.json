@@ -1,0 +1,108 @@
+{
+  "historical_trends": [
+    {
+      "year": 2020,
+      "mean_expenditure": 10952.902751361531,
+      "median_expenditure": 10947.517967260314,
+      "std_expenditure": 1396.708908559667,
+      "p25_expenditure": 9976.575876080165,
+      "p75_expenditure": 11942.143242221364,
+      "min_expenditure": 8000.0,
+      "max_expenditure": 15649.643623236629
+    },
+    {
+      "year": 2021,
+      "mean_expenditure": 11126.279858074478,
+      "median_expenditure": 11089.123954581033,
+      "std_expenditure": 1474.417222385281,
+      "p25_expenditure": 10137.123797740356,
+      "p75_expenditure": 12169.201018736629,
+      "min_expenditure": 8000.0,
+      "max_expenditure": 16000.0
+    },
+    {
+      "year": 2022,
+      "mean_expenditure": 11427.453249864366,
+      "median_expenditure": 11388.251847679789,
+      "std_expenditure": 1483.2956174860824,
+      "p25_expenditure": 10434.24356522085,
+      "p75_expenditure": 12475.908366008149,
+      "min_expenditure": 8000.0,
+      "max_expenditure": 16000.0
+    },
+    {
+      "year": 2023,
+      "mean_expenditure": 11560.815295959472,
+      "median_expenditure": 11575.18008358306,
+      "std_expenditure": 1478.8579325003582,
+      "p25_expenditure": 10419.099782343867,
+      "p75_expenditure": 12593.715423801077,
+      "min_expenditure": 8000.0,
+      "max_expenditure": 15157.081475225099
+    }
+  ],
+  "trend_statistics": {
+    "annual_growth_rate": 0.018168703745361947,
+    "volatility": 0.021307497960459137,
+    "trend_direction": "stable",
+    "r_squared": 0.9793109061401446,
+    "p_value": 0.010398612500905902,
+    "trend_slope": 212.49110255837093
+  },
+  "forecast": {
+    "forecast_values": [
+      11748.071719363332,
+      11900.540230885148,
+      12033.001212053001
+    ],
+    "confidence_intervals": [
+      [
+        11683.293841171788,
+        11812.849597554876
+      ],
+      [
+        11835.762352693604,
+        11965.318109076692
+      ],
+      [
+        11968.223333861457,
+        12097.779090244545
+      ]
+    ],
+    "model_r_squared": 0.9810473312363808
+  },
+  "regional_analysis": {
+    "01": {
+      "mean_expenditure": 11146.832207912314,
+      "mean_quality": 80.25876343825936,
+      "mean_savings_rate": 0.029915816696454895,
+      "aco_count": 334
+    },
+    "06": {
+      "mean_expenditure": 11327.485285346036,
+      "mean_quality": 80.94277562906078,
+      "mean_savings_rate": 0.027416550965433887,
+      "aco_count": 339
+    },
+    "17": {
+      "mean_expenditure": 11260.373533943617,
+      "mean_quality": 79.85430745557689,
+      "mean_savings_rate": 0.023677196970346343,
+      "aco_count": 383
+    },
+    "25": {
+      "mean_expenditure": 11254.659573300281,
+      "mean_quality": 80.75500430210238,
+      "mean_savings_rate": 0.02162317305781656,
+      "aco_count": 395
+    },
+    "36": {
+      "mean_expenditure": 11341.225233251174,
+      "mean_quality": 80.373774097932,
+      "mean_savings_rate": 0.021368959961431094,
+      "aco_count": 361
+    }
+  },
+  "growth_rate": 0.018168703745361947,
+  "volatility": 0.021307497960459137
+}

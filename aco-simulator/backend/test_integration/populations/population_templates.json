@@ -1,0 +1,946 @@
+[
+  {
+    "template_id": "mssp_basic_e_5000",
+    "contract_type": "mssp_basic_e",
+    "total_beneficiaries": 5000,
+    "population": {
+      "total_beneficiaries": 5000,
+      "aged_dual": 1250,
+      "aged_non_dual": 2750,
+      "disabled": 750,
+      "esrd": 250,
+      "average_risk_score": 1.1369449631595911
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 1400,
+        "70-74": 1200,
+        "75-79": 1000,
+        "80-84": 750,
+        "85+": 650
+      },
+      "gender": {
+        "male": 2250,
+        "female": 2750
+      },
+      "race_ethnicity": {
+        "white": 3750,
+        "black": 600,
+        "hispanic": 400,
+        "asian": 150,
+        "other": 100
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 750,
+        "very_good": 1250,
+        "good": 1750,
+        "fair": 1000,
+        "poor": 250
+      },
+      "functional_status": {
+        "no_limitations": 3250,
+        "some_limitations": 1250,
+        "severe_limitations": 500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 1400,
+      "hypertension": 3250,
+      "hyperlipidemia": 2400,
+      "copd": 600,
+      "chf": 700,
+      "cad": 900,
+      "ckd": 750,
+      "depression": 1100,
+      "arthritis": 2600,
+      "alzheimers": 600
+    }
+  },
+  {
+    "template_id": "mssp_basic_e_10000",
+    "contract_type": "mssp_basic_e",
+    "total_beneficiaries": 10000,
+    "population": {
+      "total_beneficiaries": 10000,
+      "aged_dual": 2500,
+      "aged_non_dual": 5500,
+      "disabled": 1500,
+      "esrd": 500,
+      "average_risk_score": 1.1420087666722292
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 2800,
+        "70-74": 2400,
+        "75-79": 2000,
+        "80-84": 1500,
+        "85+": 1300
+      },
+      "gender": {
+        "male": 4500,
+        "female": 5500
+      },
+      "race_ethnicity": {
+        "white": 7500,
+        "black": 1200,
+        "hispanic": 800,
+        "asian": 300,
+        "other": 200
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 1500,
+        "very_good": 2500,
+        "good": 3500,
+        "fair": 2000,
+        "poor": 500
+      },
+      "functional_status": {
+        "no_limitations": 6500,
+        "some_limitations": 2500,
+        "severe_limitations": 1000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 2800,
+      "hypertension": 6500,
+      "hyperlipidemia": 4800,
+      "copd": 1200,
+      "chf": 1400,
+      "cad": 1800,
+      "ckd": 1500,
+      "depression": 2200,
+      "arthritis": 5200,
+      "alzheimers": 1200
+    }
+  },
+  {
+    "template_id": "mssp_basic_e_25000",
+    "contract_type": "mssp_basic_e",
+    "total_beneficiaries": 25000,
+    "population": {
+      "total_beneficiaries": 25000,
+      "aged_dual": 6250,
+      "aged_non_dual": 13750,
+      "disabled": 3750,
+      "esrd": 1250,
+      "average_risk_score": 1.1412498536412874
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 7000,
+        "70-74": 6000,
+        "75-79": 5000,
+        "80-84": 3750,
+        "85+": 3250
+      },
+      "gender": {
+        "male": 11250,
+        "female": 13750
+      },
+      "race_ethnicity": {
+        "white": 18750,
+        "black": 3000,
+        "hispanic": 2000,
+        "asian": 750,
+        "other": 500
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 3750,
+        "very_good": 6250,
+        "good": 8750,
+        "fair": 5000,
+        "poor": 1250
+      },
+      "functional_status": {
+        "no_limitations": 16250,
+        "some_limitations": 6250,
+        "severe_limitations": 2500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 7000,
+      "hypertension": 16250,
+      "hyperlipidemia": 12000,
+      "copd": 3000,
+      "chf": 3500,
+      "cad": 4500,
+      "ckd": 3750,
+      "depression": 5500,
+      "arthritis": 13000,
+      "alzheimers": 3000
+    }
+  },
+  {
+    "template_id": "mssp_basic_e_50000",
+    "contract_type": "mssp_basic_e",
+    "total_beneficiaries": 50000,
+    "population": {
+      "total_beneficiaries": 50000,
+      "aged_dual": 12500,
+      "aged_non_dual": 27500,
+      "disabled": 7500,
+      "esrd": 2500,
+      "average_risk_score": 1.1401838281441143
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 14000,
+        "70-74": 12000,
+        "75-79": 10000,
+        "80-84": 7500,
+        "85+": 6500
+      },
+      "gender": {
+        "male": 22500,
+        "female": 27500
+      },
+      "race_ethnicity": {
+        "white": 37500,
+        "black": 6000,
+        "hispanic": 4000,
+        "asian": 1500,
+        "other": 1000
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 7500,
+        "very_good": 12500,
+        "good": 17500,
+        "fair": 10000,
+        "poor": 2500
+      },
+      "functional_status": {
+        "no_limitations": 32500,
+        "some_limitations": 12500,
+        "severe_limitations": 5000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 14000,
+      "hypertension": 32500,
+      "hyperlipidemia": 24000,
+      "copd": 6000,
+      "chf": 7000,
+      "cad": 9000,
+      "ckd": 7500,
+      "depression": 11000,
+      "arthritis": 26000,
+      "alzheimers": 6000
+    }
+  },
+  {
+    "template_id": "mssp_enhanced_5000",
+    "contract_type": "mssp_enhanced",
+    "total_beneficiaries": 5000,
+    "population": {
+      "total_beneficiaries": 5000,
+      "aged_dual": 1500,
+      "aged_non_dual": 2500,
+      "disabled": 750,
+      "esrd": 250,
+      "average_risk_score": 1.1494105281280758
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 1400,
+        "70-74": 1200,
+        "75-79": 1000,
+        "80-84": 750,
+        "85+": 650
+      },
+      "gender": {
+        "male": 2250,
+        "female": 2750
+      },
+      "race_ethnicity": {
+        "white": 3750,
+        "black": 600,
+        "hispanic": 400,
+        "asian": 150,
+        "other": 100
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 750,
+        "very_good": 1250,
+        "good": 1750,
+        "fair": 1000,
+        "poor": 250
+      },
+      "functional_status": {
+        "no_limitations": 3250,
+        "some_limitations": 1250,
+        "severe_limitations": 500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 1400,
+      "hypertension": 3250,
+      "hyperlipidemia": 2400,
+      "copd": 600,
+      "chf": 700,
+      "cad": 900,
+      "ckd": 750,
+      "depression": 1100,
+      "arthritis": 2600,
+      "alzheimers": 600
+    }
+  },
+  {
+    "template_id": "mssp_enhanced_10000",
+    "contract_type": "mssp_enhanced",
+    "total_beneficiaries": 10000,
+    "population": {
+      "total_beneficiaries": 10000,
+      "aged_dual": 3000,
+      "aged_non_dual": 5000,
+      "disabled": 1500,
+      "esrd": 500,
+      "average_risk_score": 1.1513836217127014
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 2800,
+        "70-74": 2400,
+        "75-79": 2000,
+        "80-84": 1500,
+        "85+": 1300
+      },
+      "gender": {
+        "male": 4500,
+        "female": 5500
+      },
+      "race_ethnicity": {
+        "white": 7500,
+        "black": 1200,
+        "hispanic": 800,
+        "asian": 300,
+        "other": 200
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 1500,
+        "very_good": 2500,
+        "good": 3500,
+        "fair": 2000,
+        "poor": 500
+      },
+      "functional_status": {
+        "no_limitations": 6500,
+        "some_limitations": 2500,
+        "severe_limitations": 1000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 2800,
+      "hypertension": 6500,
+      "hyperlipidemia": 4800,
+      "copd": 1200,
+      "chf": 1400,
+      "cad": 1800,
+      "ckd": 1500,
+      "depression": 2200,
+      "arthritis": 5200,
+      "alzheimers": 1200
+    }
+  },
+  {
+    "template_id": "mssp_enhanced_25000",
+    "contract_type": "mssp_enhanced",
+    "total_beneficiaries": 25000,
+    "population": {
+      "total_beneficiaries": 25000,
+      "aged_dual": 7500,
+      "aged_non_dual": 12500,
+      "disabled": 3750,
+      "esrd": 1250,
+      "average_risk_score": 1.1535009834450782
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 7000,
+        "70-74": 6000,
+        "75-79": 5000,
+        "80-84": 3750,
+        "85+": 3250
+      },
+      "gender": {
+        "male": 11250,
+        "female": 13750
+      },
+      "race_ethnicity": {
+        "white": 18750,
+        "black": 3000,
+        "hispanic": 2000,
+        "asian": 750,
+        "other": 500
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 3750,
+        "very_good": 6250,
+        "good": 8750,
+        "fair": 5000,
+        "poor": 1250
+      },
+      "functional_status": {
+        "no_limitations": 16250,
+        "some_limitations": 6250,
+        "severe_limitations": 2500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 7000,
+      "hypertension": 16250,
+      "hyperlipidemia": 12000,
+      "copd": 3000,
+      "chf": 3500,
+      "cad": 4500,
+      "ckd": 3750,
+      "depression": 5500,
+      "arthritis": 13000,
+      "alzheimers": 3000
+    }
+  },
+  {
+    "template_id": "mssp_enhanced_50000",
+    "contract_type": "mssp_enhanced",
+    "total_beneficiaries": 50000,
+    "population": {
+      "total_beneficiaries": 50000,
+      "aged_dual": 15000,
+      "aged_non_dual": 25000,
+      "disabled": 7500,
+      "esrd": 2500,
+      "average_risk_score": 1.1530076395896294
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 14000,
+        "70-74": 12000,
+        "75-79": 10000,
+        "80-84": 7500,
+        "85+": 6500
+      },
+      "gender": {
+        "male": 22500,
+        "female": 27500
+      },
+      "race_ethnicity": {
+        "white": 37500,
+        "black": 6000,
+        "hispanic": 4000,
+        "asian": 1500,
+        "other": 1000
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 7500,
+        "very_good": 12500,
+        "good": 17500,
+        "fair": 10000,
+        "poor": 2500
+      },
+      "functional_status": {
+        "no_limitations": 32500,
+        "some_limitations": 12500,
+        "severe_limitations": 5000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 14000,
+      "hypertension": 32500,
+      "hyperlipidemia": 24000,
+      "copd": 6000,
+      "chf": 7000,
+      "cad": 9000,
+      "ckd": 7500,
+      "depression": 11000,
+      "arthritis": 26000,
+      "alzheimers": 6000
+    }
+  },
+  {
+    "template_id": "aco_reach_professional_5000",
+    "contract_type": "aco_reach_professional",
+    "total_beneficiaries": 5000,
+    "population": {
+      "total_beneficiaries": 5000,
+      "aged_dual": 1750,
+      "aged_non_dual": 2250,
+      "disabled": 750,
+      "esrd": 250,
+      "average_risk_score": 1.161880697997817
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 1400,
+        "70-74": 1200,
+        "75-79": 1000,
+        "80-84": 750,
+        "85+": 650
+      },
+      "gender": {
+        "male": 2250,
+        "female": 2750
+      },
+      "race_ethnicity": {
+        "white": 3750,
+        "black": 600,
+        "hispanic": 400,
+        "asian": 150,
+        "other": 100
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 750,
+        "very_good": 1250,
+        "good": 1750,
+        "fair": 1000,
+        "poor": 250
+      },
+      "functional_status": {
+        "no_limitations": 3250,
+        "some_limitations": 1250,
+        "severe_limitations": 500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 1400,
+      "hypertension": 3250,
+      "hyperlipidemia": 2400,
+      "copd": 600,
+      "chf": 700,
+      "cad": 900,
+      "ckd": 750,
+      "depression": 1100,
+      "arthritis": 2600,
+      "alzheimers": 600
+    }
+  },
+  {
+    "template_id": "aco_reach_professional_10000",
+    "contract_type": "aco_reach_professional",
+    "total_beneficiaries": 10000,
+    "population": {
+      "total_beneficiaries": 10000,
+      "aged_dual": 3500,
+      "aged_non_dual": 4500,
+      "disabled": 1500,
+      "esrd": 500,
+      "average_risk_score": 1.164191783669706
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 2800,
+        "70-74": 2400,
+        "75-79": 2000,
+        "80-84": 1500,
+        "85+": 1300
+      },
+      "gender": {
+        "male": 4500,
+        "female": 5500
+      },
+      "race_ethnicity": {
+        "white": 7500,
+        "black": 1200,
+        "hispanic": 800,
+        "asian": 300,
+        "other": 200
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 1500,
+        "very_good": 2500,
+        "good": 3500,
+        "fair": 2000,
+        "poor": 500
+      },
+      "functional_status": {
+        "no_limitations": 6500,
+        "some_limitations": 2500,
+        "severe_limitations": 1000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 2800,
+      "hypertension": 6500,
+      "hyperlipidemia": 4800,
+      "copd": 1200,
+      "chf": 1400,
+      "cad": 1800,
+      "ckd": 1500,
+      "depression": 2200,
+      "arthritis": 5200,
+      "alzheimers": 1200
+    }
+  },
+  {
+    "template_id": "aco_reach_professional_25000",
+    "contract_type": "aco_reach_professional",
+    "total_beneficiaries": 25000,
+    "population": {
+      "total_beneficiaries": 25000,
+      "aged_dual": 8750,
+      "aged_non_dual": 11250,
+      "disabled": 3750,
+      "esrd": 1250,
+      "average_risk_score": 1.1653954542384362
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 7000,
+        "70-74": 6000,
+        "75-79": 5000,
+        "80-84": 3750,
+        "85+": 3250
+      },
+      "gender": {
+        "male": 11250,
+        "female": 13750
+      },
+      "race_ethnicity": {
+        "white": 18750,
+        "black": 3000,
+        "hispanic": 2000,
+        "asian": 750,
+        "other": 500
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 3750,
+        "very_good": 6250,
+        "good": 8750,
+        "fair": 5000,
+        "poor": 1250
+      },
+      "functional_status": {
+        "no_limitations": 16250,
+        "some_limitations": 6250,
+        "severe_limitations": 2500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 7000,
+      "hypertension": 16250,
+      "hyperlipidemia": 12000,
+      "copd": 3000,
+      "chf": 3500,
+      "cad": 4500,
+      "ckd": 3750,
+      "depression": 5500,
+      "arthritis": 13000,
+      "alzheimers": 3000
+    }
+  },
+  {
+    "template_id": "aco_reach_professional_50000",
+    "contract_type": "aco_reach_professional",
+    "total_beneficiaries": 50000,
+    "population": {
+      "total_beneficiaries": 50000,
+      "aged_dual": 17500,
+      "aged_non_dual": 22500,
+      "disabled": 7500,
+      "esrd": 2500,
+      "average_risk_score": 1.1637984195286744
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 14000,
+        "70-74": 12000,
+        "75-79": 10000,
+        "80-84": 7500,
+        "85+": 6500
+      },
+      "gender": {
+        "male": 22500,
+        "female": 27500
+      },
+      "race_ethnicity": {
+        "white": 37500,
+        "black": 6000,
+        "hispanic": 4000,
+        "asian": 1500,
+        "other": 1000
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 7500,
+        "very_good": 12500,
+        "good": 17500,
+        "fair": 10000,
+        "poor": 2500
+      },
+      "functional_status": {
+        "no_limitations": 32500,
+        "some_limitations": 12500,
+        "severe_limitations": 5000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 14000,
+      "hypertension": 32500,
+      "hyperlipidemia": 24000,
+      "copd": 6000,
+      "chf": 7000,
+      "cad": 9000,
+      "ckd": 7500,
+      "depression": 11000,
+      "arthritis": 26000,
+      "alzheimers": 6000
+    }
+  },
+  {
+    "template_id": "aco_reach_global_5000",
+    "contract_type": "aco_reach_global",
+    "total_beneficiaries": 5000,
+    "population": {
+      "total_beneficiaries": 5000,
+      "aged_dual": 2000,
+      "aged_non_dual": 2000,
+      "disabled": 750,
+      "esrd": 250,
+      "average_risk_score": 1.1767849448847587
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 1400,
+        "70-74": 1200,
+        "75-79": 1000,
+        "80-84": 750,
+        "85+": 650
+      },
+      "gender": {
+        "male": 2250,
+        "female": 2750
+      },
+      "race_ethnicity": {
+        "white": 3750,
+        "black": 600,
+        "hispanic": 400,
+        "asian": 150,
+        "other": 100
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 750,
+        "very_good": 1250,
+        "good": 1750,
+        "fair": 1000,
+        "poor": 250
+      },
+      "functional_status": {
+        "no_limitations": 3250,
+        "some_limitations": 1250,
+        "severe_limitations": 500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 1400,
+      "hypertension": 3250,
+      "hyperlipidemia": 2400,
+      "copd": 600,
+      "chf": 700,
+      "cad": 900,
+      "ckd": 750,
+      "depression": 1100,
+      "arthritis": 2600,
+      "alzheimers": 600
+    }
+  },
+  {
+    "template_id": "aco_reach_global_10000",
+    "contract_type": "aco_reach_global",
+    "total_beneficiaries": 10000,
+    "population": {
+      "total_beneficiaries": 10000,
+      "aged_dual": 4000,
+      "aged_non_dual": 4000,
+      "disabled": 1500,
+      "esrd": 500,
+      "average_risk_score": 1.1769160483967127
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 2800,
+        "70-74": 2400,
+        "75-79": 2000,
+        "80-84": 1500,
+        "85+": 1300
+      },
+      "gender": {
+        "male": 4500,
+        "female": 5500
+      },
+      "race_ethnicity": {
+        "white": 7500,
+        "black": 1200,
+        "hispanic": 800,
+        "asian": 300,
+        "other": 200
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 1500,
+        "very_good": 2500,
+        "good": 3500,
+        "fair": 2000,
+        "poor": 500
+      },
+      "functional_status": {
+        "no_limitations": 6500,
+        "some_limitations": 2500,
+        "severe_limitations": 1000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 2800,
+      "hypertension": 6500,
+      "hyperlipidemia": 4800,
+      "copd": 1200,
+      "chf": 1400,
+      "cad": 1800,
+      "ckd": 1500,
+      "depression": 2200,
+      "arthritis": 5200,
+      "alzheimers": 1200
+    }
+  },
+  {
+    "template_id": "aco_reach_global_25000",
+    "contract_type": "aco_reach_global",
+    "total_beneficiaries": 25000,
+    "population": {
+      "total_beneficiaries": 25000,
+      "aged_dual": 10000,
+      "aged_non_dual": 10000,
+      "disabled": 3750,
+      "esrd": 1250,
+      "average_risk_score": 1.1770784014780091
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 7000,
+        "70-74": 6000,
+        "75-79": 5000,
+        "80-84": 3750,
+        "85+": 3250
+      },
+      "gender": {
+        "male": 11250,
+        "female": 13750
+      },
+      "race_ethnicity": {
+        "white": 18750,
+        "black": 3000,
+        "hispanic": 2000,
+        "asian": 750,
+        "other": 500
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 3750,
+        "very_good": 6250,
+        "good": 8750,
+        "fair": 5000,
+        "poor": 1250
+      },
+      "functional_status": {
+        "no_limitations": 16250,
+        "some_limitations": 6250,
+        "severe_limitations": 2500
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 7000,
+      "hypertension": 16250,
+      "hyperlipidemia": 12000,
+      "copd": 3000,
+      "chf": 3500,
+      "cad": 4500,
+      "ckd": 3750,
+      "depression": 5500,
+      "arthritis": 13000,
+      "alzheimers": 3000
+    }
+  },
+  {
+    "template_id": "aco_reach_global_50000",
+    "contract_type": "aco_reach_global",
+    "total_beneficiaries": 50000,
+    "population": {
+      "total_beneficiaries": 50000,
+      "aged_dual": 20000,
+      "aged_non_dual": 20000,
+      "disabled": 7500,
+      "esrd": 2500,
+      "average_risk_score": 1.1778830146765948
+    },
+    "demographics": {
+      "age_groups": {
+        "65-69": 14000,
+        "70-74": 12000,
+        "75-79": 10000,
+        "80-84": 7500,
+        "85+": 6500
+      },
+      "gender": {
+        "male": 22500,
+        "female": 27500
+      },
+      "race_ethnicity": {
+        "white": 37500,
+        "black": 6000,
+        "hispanic": 4000,
+        "asian": 1500,
+        "other": 1000
+      }
+    },
+    "health_status": {
+      "health_status": {
+        "excellent": 7500,
+        "very_good": 12500,
+        "good": 17500,
+        "fair": 10000,
+        "poor": 2500
+      },
+      "functional_status": {
+        "no_limitations": 32500,
+        "some_limitations": 12500,
+        "severe_limitations": 5000
+      }
+    },
+    "chronic_conditions": {
+      "diabetes": 14000,
+      "hypertension": 32500,
+      "hyperlipidemia": 24000,
+      "copd": 6000,
+      "chf": 7000,
+      "cad": 9000,
+      "ckd": 7500,
+      "depression": 11000,
+      "arthritis": 26000,
+      "alzheimers": 6000
+    }
+  }
+]

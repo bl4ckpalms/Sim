@@ -1,0 +1,226 @@
+[
+  {
+    "contract_type": "mssp_enhanced",
+    "dataset": {
+      "population": {
+        "population": "total_beneficiaries=10000 aged_dual=2637 aged_non_dual=5496 disabled=1318 esrd=549 average_risk_score=1.1447499920802438",
+        "demographics": {
+          "age_groups": {
+            "65-69": 2800,
+            "70-74": 2400,
+            "75-79": 2000,
+            "80-84": 1500,
+            "85+": 1300
+          },
+          "gender": {
+            "male": 4500,
+            "female": 5500
+          },
+          "race_ethnicity": {
+            "white": 7500,
+            "black": 1200,
+            "hispanic": 800,
+            "asian": 300,
+            "other": 200
+          }
+        },
+        "health_status": {
+          "health_status": {
+            "excellent": 1500,
+            "very_good": 2500,
+            "good": 3500,
+            "fair": 2000,
+            "poor": 500
+          },
+          "functional_status": {
+            "no_limitations": 6500,
+            "some_limitations": 2500,
+            "severe_limitations": 1000
+          }
+        },
+        "chronic_conditions": {
+          "diabetes": 2800,
+          "hypertension": 6500,
+          "hyperlipidemia": 4800,
+          "copd": 1200,
+          "chf": 1400,
+          "cad": 1800,
+          "ckd": 1500,
+          "depression": 2200,
+          "arthritis": 5200,
+          "alzheimers": 1200
+        },
+        "utilization_patterns": {
+          "primary_care_visits": {
+            "mean_per_year": 3.2,
+            "distribution": {
+              "0_visits": 1500,
+              "1-2_visits": 3500,
+              "3-4_visits": 3000,
+              "5+_visits": 2000
+            }
+          },
+          "specialist_visits": {
+            "mean_per_year": 4.8,
+            "distribution": {
+              "0_visits": 1000,
+              "1-3_visits": 4000,
+              "4-6_visits": 3500,
+              "7+_visits": 1500
+            }
+          },
+          "hospital_admissions": {
+            "mean_per_year": 0.18,
+            "distribution": {
+              "0_admissions": 7500,
+              "1_admission": 1800,
+              "2+_admissions": 700
+            }
+          },
+          "ed_visits": {
+            "mean_per_year": 0.45,
+            "distribution": {
+              "0_visits": 6000,
+              "1_visit": 2500,
+              "2+_visits": 1500
+            }
+          }
+        },
+        "cost_drivers": {
+          "cost_drivers": {
+            "inpatient_costs": 0.35,
+            "outpatient_costs": 0.25,
+            "physician_costs": 0.2,
+            "prescription_drugs": 0.15,
+            "other_services": 0.05
+          },
+          "high_cost_beneficiaries": 1000,
+          "high_cost_percentage": 0.1,
+          "concentration_ratio": 0.6
+        }
+      },
+      "benchmark": "historical_benchmark=14595.562399023107 updated_benchmark=16708.269940688406 regional_adjustment=0.04 national_trend=0.038",
+      "financials": "total_expenditures=16374.104541874638 benchmark_minus_expenditures=334.16539881376775 savings_rate=0.01999999999999998 generated_savings=3341653.9881376773 earned_shared_savings=1670826.9940688387",
+      "quality": "total_score=82.5 meets_quality_standard=True quality_bonus_eligible=True",
+      "county_expenditure": 11346.601382524015,
+      "metadata": {
+        "generated_at": "2025-08-09T17:48:10.614984",
+        "contract_type": "mssp_enhanced",
+        "county_fips": "06013",
+        "year": 2023
+      }
+    }
+  },
+  {
+    "contract_type": "aco_reach_professional",
+    "dataset": {
+      "population": {
+        "population": "total_beneficiaries=10000 aged_dual=3111 aged_non_dual=5001 disabled=1333 esrd=555 average_risk_score=1.160258840890822",
+        "demographics": {
+          "age_groups": {
+            "65-69": 2800,
+            "70-74": 2400,
+            "75-79": 2000,
+            "80-84": 1500,
+            "85+": 1300
+          },
+          "gender": {
+            "male": 4500,
+            "female": 5500
+          },
+          "race_ethnicity": {
+            "white": 7500,
+            "black": 1200,
+            "hispanic": 800,
+            "asian": 300,
+            "other": 200
+          }
+        },
+        "health_status": {
+          "health_status": {
+            "excellent": 1500,
+            "very_good": 2500,
+            "good": 3500,
+            "fair": 2000,
+            "poor": 500
+          },
+          "functional_status": {
+            "no_limitations": 6500,
+            "some_limitations": 2500,
+            "severe_limitations": 1000
+          }
+        },
+        "chronic_conditions": {
+          "diabetes": 2800,
+          "hypertension": 6500,
+          "hyperlipidemia": 4800,
+          "copd": 1200,
+          "chf": 1400,
+          "cad": 1800,
+          "ckd": 1500,
+          "depression": 2200,
+          "arthritis": 5200,
+          "alzheimers": 1200
+        },
+        "utilization_patterns": {
+          "primary_care_visits": {
+            "mean_per_year": 3.2,
+            "distribution": {
+              "0_visits": 1500,
+              "1-2_visits": 3500,
+              "3-4_visits": 3000,
+              "5+_visits": 2000
+            }
+          },
+          "specialist_visits": {
+            "mean_per_year": 4.8,
+            "distribution": {
+              "0_visits": 1000,
+              "1-3_visits": 4000,
+              "4-6_visits": 3500,
+              "7+_visits": 1500
+            }
+          },
+          "hospital_admissions": {
+            "mean_per_year": 0.18,
+            "distribution": {
+              "0_admissions": 7500,
+              "1_admission": 1800,
+              "2+_admissions": 700
+            }
+          },
+          "ed_visits": {
+            "mean_per_year": 0.45,
+            "distribution": {
+              "0_visits": 6000,
+              "1_visit": 2500,
+              "2+_visits": 1500
+            }
+          }
+        },
+        "cost_drivers": {
+          "cost_drivers": {
+            "inpatient_costs": 0.35,
+            "outpatient_costs": 0.25,
+            "physician_costs": 0.2,
+            "prescription_drugs": 0.15,
+            "other_services": 0.05
+          },
+          "high_cost_beneficiaries": 1000,
+          "high_cost_percentage": 0.1,
+          "concentration_ratio": 0.6
+        }
+      },
+      "benchmark": "historical_benchmark=14213.17080091257 updated_benchmark=16490.957078850097 regional_adjustment=0.04 national_trend=0.038",
+      "financials": "total_expenditures=16161.137937273095 benchmark_minus_expenditures=329.8191415770016 savings_rate=0.01999999999999998 generated_savings=3298191.4157700157 earned_shared_savings=1649095.7078850078",
+      "quality": "total_score=82.5 meets_quality_standard=True quality_bonus_eligible=True",
+      "county_expenditure": 9000.0,
+      "metadata": {
+        "generated_at": "2025-08-09T17:48:10.615822",
+        "contract_type": "aco_reach_professional",
+        "county_fips": "06013",
+        "year": 2023
+      }
+    }
+  }
+]

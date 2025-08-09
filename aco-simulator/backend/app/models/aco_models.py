@@ -113,3 +113,55 @@ class ACOSimulationRequest(BaseModel):
                 }
             }
         }
+
+class ACOSimulationResult(BaseModel):
+    """Response model for ACO simulation results."""
+    aco_name: str = Field(..., description="ACO name or identifier")
+    contract_type: ContractType = Field(..., description="Type of ACO contract")
+    
+    # Simulation parameters
+    simulation_parameters: Dict = Field(..., description="Simulation configuration")
+    
+    # Summary statistics
+    summary_statistics: Dict = Field(..., description="Monte Carlo summary statistics")
+    
+    # Risk metrics
+    risk_metrics: Dict = Field(..., description="Value at Risk and other risk metrics")
+    
+    # Detailed results
+    detailed_results: List[Dict] = Field(..., description="Individual iteration results")
+    
+    # Metadata
+    timestamp: str = Field(default_factory=lambda: pd.Timestamp.now().isoformat())
+    processing_time_ms: Optional[float] = None
+    
+    class Config:
+        schema_extra = {
+            "example": {
+                "aco_name": "Example Healthcare ACO",
+                "contract_type": "mssp_enhanced",
+                "simulation_parameters": {
+                    "iterations": 10000,
+                    "confidence_level": 0.95,
+                    "simulation_years": 3
+                },
+                "summary_statistics": {
+                    "shared_savings": {
+                        "mean": 2500000.0,
+                        "median": 2450000.0,
+                        "std": 750000.0,
+                        "p5": 1200000.0,
+                        "p95": 3800000.0
+                    },
+                    "probability_of_savings": 0.85,
+                    "expected_shared_savings": 2500000.0
+                },
+                "risk_metrics": {
+                    "value_at_risk_95": {
+                        "savings": 1200000.0,
+                        "losses": -500000.0
+                    }
+                },
+                "timestamp": "2024-01-01T00:00:00"
+            }
+        }

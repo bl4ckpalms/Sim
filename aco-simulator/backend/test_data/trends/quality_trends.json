@@ -1,0 +1,75 @@
+{
+  "historical_trends": [
+    {
+      "year": 2020,
+      "mean_quality": 78.12175818062235,
+      "median_quality": 77.87575137083243,
+      "std_quality": 7.504948240548577,
+      "p25_quality": 72.6916956207381,
+      "p75_quality": 83.73149095064922,
+      "quality_improvement_rate": 0.02
+    },
+    {
+      "year": 2021,
+      "mean_quality": 79.56209727616589,
+      "median_quality": 79.32343487007061,
+      "std_quality": 7.90733222311955,
+      "p25_quality": 73.86773012513883,
+      "p75_quality": 85.40651449454117,
+      "quality_improvement_rate": 0.02
+    },
+    {
+      "year": 2022,
+      "mean_quality": 81.43894829591072,
+      "median_quality": 81.03046087878793,
+      "std_quality": 7.765849948094189,
+      "p25_quality": 76.10399367806063,
+      "p75_quality": 86.89324378622426,
+      "quality_improvement_rate": 0.02
+    },
+    {
+      "year": 2023,
+      "mean_quality": 82.60652699961904,
+      "median_quality": 82.38883862593913,
+      "std_quality": 7.544808084210024,
+      "p25_quality": 77.44271710637553,
+      "p75_quality": 88.39041642424563,
+      "quality_improvement_rate": 0.02
+    }
+  ],
+  "trend_statistics": {
+    "annual_growth_rate": 0.01878087815035978,
+    "volatility": 0.02138701921224491,
+    "trend_direction": "stable",
+    "r_squared": 0.9928829537468349,
+    "p_value": 0.0035648773016705437,
+    "trend_slope": 1.5331157476734885
+  },
+  "forecast": {
+    "forecast_values": [
+      84.26512205726294,
+      85.79823780493643,
+      87.33135355260993
+    ],
+    "model_r_squared": 0.9928829537468349
+  },
+  "quality_breakdown": {
+    "preventive_care": {
+      "improvement_rate": 0.03,
+      "current_score": 85
+    },
+    "chronic_care": {
+      "improvement_rate": 0.025,
+      "current_score": 82
+    },
+    "patient_experience": {
+      "improvement_rate": 0.02,
+      "current_score": 78
+    },
+    "safety": {
+      "improvement_rate": 0.035,
+      "current_score": 88
+    }
+  },
+  "improvement_rate": 0.01878087815035978
+}
