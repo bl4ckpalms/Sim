@@ -196,36 +196,48 @@ export class PDFExportService {
   }
 
   private generateResultsSection(results: any): string {
+    const expectedROI = ((results.summary_statistics.expected_shared_savings / (results.summary_statistics.per_capita_expenditures.mean * 10000)) * 100).toFixed(1);
+    
     return `
       <div class="section">
         <h2>Simulation Results</h2>
         <div class="grid">
           <div class="metric-card">
-            <div class="metric-value">${(results.financial_projections.expected_roi * 100).toFixed(1)}%</div>
+            <div class="metric-value">${expectedROI}%</div>
             <div class="metric-label">Expected ROI</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">$${results.financial_projections.expected_savings.toLocaleString()}</div>
-            <div class="metric-label">Expected Savings</div>
+            <div class="metric-value">$${results.summary_statistics.expected_shared_savings.toLocaleString()}</div>
+            <div class="metric-label">Expected Shared Savings</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">$${results.quality_impact.net_quality_impact.toLocaleString()}</div>
-            <div class="metric-label">Net Quality Impact</div>
+            <div class="metric-value">${(results.summary_statistics.probability_of_savings * 100).toFixed(1)}%</div>
+            <div class="metric-label">Probability of Savings</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">${results.iterations.toLocaleString()}</div>
+            <div class="metric-value">${results.simulation_parameters.iterations.toLocaleString()}</div>
             <div class="metric-label">Iterations</div>
           </div>
         </div>
 
-        <h3>Confidence Intervals</h3>
+        <h3>Statistical Summary - Shared Savings</h3>
         <table>
-          <tr><th>Percentile</th><th>Value</th></tr>
-          <tr><td>5th</td><td>$${results.financial_projections.confidence_intervals.lower_5th.toLocaleString()}</td></tr>
-          <tr><td>25th</td><td>$${results.financial_projections.confidence_intervals.lower_25th.toLocaleString()}</td></tr>
-          <tr><td>50th (Median)</td><td>$${results.financial_projections.confidence_intervals.median.toLocaleString()}</td></tr>
-          <tr><td>75th</td><td>$${results.financial_projections.confidence_intervals.upper_75th.toLocaleString()}</td></tr>
-          <tr><td>95th</td><td>$${results.financial_projections.confidence_intervals.upper_95th.toLocaleString()}</td></tr>
+          <tr><th>Statistic</th><th>Value</th></tr>
+          <tr><td>Mean</td><td>$${results.summary_statistics.shared_savings.mean.toLocaleString()}</td></tr>
+          <tr><td>Median</td><td>$${results.summary_statistics.shared_savings.median.toLocaleString()}</td></tr>
+          <tr><td>Standard Deviation</td><td>$${results.summary_statistics.shared_savings.std.toLocaleString()}</td></tr>
+          <tr><td>5th Percentile</td><td>$${results.summary_statistics.shared_savings.p5.toLocaleString()}</td></tr>
+          <tr><td>25th Percentile</td><td>$${results.summary_statistics.shared_savings.p25.toLocaleString()}</td></tr>
+          <tr><td>75th Percentile</td><td>$${results.summary_statistics.shared_savings.p75.toLocaleString()}</td></tr>
+          <tr><td>95th Percentile</td><td>$${results.summary_statistics.shared_savings.p95.toLocaleString()}</td></tr>
+        </table>
+
+        <h3>Risk Metrics</h3>
+        <table>
+          <tr><th>Metric</th><th>Value</th></tr>
+          <tr><td>Value at Risk (95%)</td><td>$${results.risk_metrics.value_at_risk_95.savings.toLocaleString()}</td></tr>
+          <tr><td>Maximum Potential Savings</td><td>$${results.risk_metrics.maximum_potential_savings.toLocaleString()}</td></tr>
+          <tr><td>Maximum Potential Loss</td><td>$${results.risk_metrics.maximum_potential_loss.toLocaleString()}</td></tr>
         </table>
       </div>
     `;

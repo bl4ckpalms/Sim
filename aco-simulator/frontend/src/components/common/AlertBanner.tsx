@@ -30,9 +30,9 @@ const StyledAlert = styled(Alert)(({ theme }) => ({
   },
 }));
 
-const AlertContainer = styled(Box)(() => ({
+const AlertContainer = styled(Box)({
   width: '100%',
-}));
+});
 
 /**
  * AlertBanner component for healthcare notifications and alerts

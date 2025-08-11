@@ -112,10 +112,14 @@ export const SimulationPage: React.FC = () => {
         'ACO Name': configuration.aco_name,
         'Contract Type': configuration.contract_type,
         'Total Beneficiaries': configuration.population.total_beneficiaries,
-        'Expected ROI': results.financial_projections.expected_roi,
-        'Expected Savings': results.financial_projections.expected_savings,
-        'Quality Impact': results.quality_impact.net_quality_impact,
-        'Iterations': results.iterations,
+        'Expected Shared Savings': results.summary_statistics.expected_shared_savings,
+        'Expected Shared Losses': results.summary_statistics.expected_shared_losses,
+        'Probability of Savings': results.summary_statistics.probability_of_savings,
+        'Max Potential Savings': results.risk_metrics.maximum_potential_savings,
+        'Max Potential Loss': results.risk_metrics.maximum_potential_loss,
+        'Value at Risk (95%)': results.risk_metrics.value_at_risk_95.savings,
+        'Iterations': results.simulation_parameters.iterations,
+        'Processing Time (ms)': results.processing_time_ms || 0,
       },
     ];
 
@@ -211,11 +215,21 @@ export const SimulationPage: React.FC = () => {
               Model Comparison
             </Typography>
             {results && (
-              <ModelComparisonInterface
-                recommendations={results.recommendations}
-                onSelectModel={setSelectedModel}
-                selectedModel={selectedModel}
-              />
+              <Box sx={{ p: 3 }}>
+                <Typography variant="h6" gutterBottom>
+                  Current Model Performance: {results.contract_type}
+                </Typography>
+                <Typography variant="body1" color="textSecondary" sx={{ mb: 2 }}>
+                  Expected Shared Savings: ${results.summary_statistics.expected_shared_savings.toLocaleString()}
+                </Typography>
+                <Typography variant="body1" color="textSecondary" sx={{ mb: 2 }}>
+                  Probability of Savings: {(results.summary_statistics.probability_of_savings * 100).toFixed(1)}%
+                </Typography>
+                <Typography variant="body1" color="textSecondary">
+                  This simulation shows the performance of the {results.contract_type} contract model.
+                  To compare with other models, run additional simulations with different contract types.
+                </Typography>
+              </Box>
             )}
           </Box>
         );

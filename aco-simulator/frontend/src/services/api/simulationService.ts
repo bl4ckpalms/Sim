@@ -1,13 +1,12 @@
 import axios from 'axios';
-import { 
-  ACOConfiguration, 
-  SimulationResults, 
-  SimulationRequest,
-  CountyData 
+import {
+  ACOConfiguration,
+  SimulationResults,
+  CountyData
 } from '../../types/aco';
 
 // API Configuration
-const API_BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000/api';
 const REQUEST_TIMEOUT = 30000; // 30 seconds
 
 // Custom error class for API errors
@@ -50,17 +49,26 @@ class SimulationServiceClass {
    * Run a new Monte Carlo simulation
    */
   async runSimulation(
-    configuration: ACOConfiguration, 
+    configuration: ACOConfiguration,
     iterations: number = 10000
   ): Promise<SimulationResults> {
-    const request: SimulationRequest = {
-      configuration,
-      iterations,
+    // Transform frontend configuration to backend ACOSimulationRequest format
+    const request = {
+      aco_name: configuration.aco_name,
+      contract_type: configuration.contract_type,
+      assignment_type: 'retrospective', // Default assignment type
+      simulation_years: 1,
+      monte_carlo_iterations: iterations,
+      population: configuration.population,
+      benchmark: configuration.benchmark,
+      quality_score: configuration.quality_score,
+      minimum_savings_rate: 0.02,
+      maximum_sharing_rate: 0.50,
     };
 
     try {
-      const response = await this.api.post<ApiResponse<SimulationResults>>('/api/simulate', request);
-      return response.data.data;
+      const response = await this.api.post<SimulationResults>('/simulate', request);
+      return response.data;
     } catch (error: any) {
       throw new SimulationServiceError(
         error.response?.data?.message || error.message || 'Failed to run simulation',
@@ -79,7 +87,7 @@ class SimulationServiceClass {
     }
 
     try {
-      const response = await this.api.get<ApiResponse<SimulationResults>>(`/api/results/${encodeURIComponent(id)}`);
+      const response = await this.api.get<ApiResponse<SimulationResults>>(`/results/${encodeURIComponent(id)}`);
       return response.data.data;
     } catch (error: any) {
       throw new SimulationServiceError(
@@ -99,7 +107,7 @@ class SimulationServiceClass {
     }
 
     try {
-      const response = await this.api.get<ApiResponse<SimulationResults[]>>(`/api/results?limit=${limit}&offset=${offset}`);
+      const response = await this.api.get<ApiResponse<SimulationResults[]>>(`/results?limit=${limit}&offset=${offset}`);
       return response.data.data;
     } catch (error: any) {
       throw new SimulationServiceError(
@@ -115,7 +123,7 @@ class SimulationServiceClass {
    */
   async getBenchmarks(): Promise<any> {
     try {
-      const response = await this.api.get<ApiResponse<any>>('/api/benchmarks');
+      const response = await this.api.get<ApiResponse<any>>('/benchmarks');
       return response.data.data;
     } catch (error: any) {
       throw new SimulationServiceError(
@@ -146,7 +154,7 @@ class SimulationServiceClass {
     formData.append('file', file);
 
     try {
-      const response = await this.api.post<ApiResponse<any>>('/api/upload', formData, {
+      const response = await this.api.post<ApiResponse<any>>('/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -170,7 +178,7 @@ class SimulationServiceClass {
     }
 
     try {
-      const response = await this.api.get<ApiResponse<CountyData>>(`/api/county/${encodeURIComponent(fips)}`);
+      const response = await this.api.get<ApiResponse<CountyData>>(`/county/${encodeURIComponent(fips)}`);
       return response.data.data;
     } catch (error: any) {
       throw new SimulationServiceError(

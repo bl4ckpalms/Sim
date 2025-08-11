@@ -8,13 +8,12 @@ supporting Monte Carlo simulation of MSSP and ACO REACH contracts.
 from fastapi import FastAPI, HTTPException, UploadFile, File, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-import pandas as pd
-import numpy as np
-from typing import Dict, List, Optional
 import logging
 import os
 import time
+from datetime import datetime
 from pathlib import Path
+from typing import Dict, List, Optional, Any
 
 # Import our custom modules
 from app.models.aco_models import (
@@ -25,7 +24,6 @@ from app.models.aco_models import (
 )
 from app.services.simulation_engine import ACOSimulationEngine
 from app.services.data_processor import DataProcessor
-from app.services.database_service import DatabaseService, get_database_service
 from app.database import init_db
 
 # Configure logging
@@ -44,7 +42,12 @@ app = FastAPI(
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -82,11 +85,12 @@ async def root():
     }
 
 @app.get("/api/health")
-async def health_check(db_service: DatabaseService = Depends(get_database_service)):
+@app.head("/api/health")
+async def health_check():
     """Detailed health check endpoint."""
     health_status = {
         "status": "healthy",
-        "timestamp": pd.Timestamp.now().isoformat(),
+        "timestamp": datetime.now().isoformat(),
         "services": {
             "monte_carlo_engine": "ready",
             "data_processor": "ready",
@@ -94,21 +98,30 @@ async def health_check(db_service: DatabaseService = Depends(get_database_servic
         }
     }
     
-    # Check database connectivity
-    try:
-        # Simple database health check
-        db_service.db.execute("SELECT 1")
-        health_status["services"]["database"] = "connected"
-    except Exception as e:
-        health_status["services"]["database"] = f"disconnected: {str(e)}"
-        health_status["status"] = "degraded"
-    
     return health_status
+
+@app.get("/fhir/health")
+@app.head("/fhir/health")
+async def fhir_health_check():
+    """FHIR-compatible health check endpoint."""
+    return {
+        "resourceType": "OperationOutcome",
+        "id": "health-check",
+        "meta": {
+            "lastUpdated": datetime.now().isoformat()
+        },
+        "issue": [{
+            "severity": "information",
+            "code": "informational",
+            "details": {
+                "text": "ACO Simulator API is operational"
+            }
+        }]
+    }
 
 @app.post("/api/simulate", response_model=ACOSimulationResult)
 async def run_simulation(
-    request: ACOSimulationRequest,
-    db_service: DatabaseService = Depends(get_database_service)
+    request: Dict[str, Any]
 ):
     """
     Run Monte Carlo simulation for ACO contract.
@@ -116,53 +129,57 @@ async def run_simulation(
     This endpoint performs Monte Carlo simulation for ACO contracts,
     supporting both MSSP and ACO REACH programs with risk adjustment,
     quality scoring, and financial projections.
+    
+    Accepts either:
+    1. Direct ACOSimulationRequest format
+    2. Frontend format: { configuration: ACOConfiguration, iterations: number }
     """
     try:
         start_time = time.time()
         
-        # Create simulation record
-        simulation = db_service.create_simulation(request)
-        
-        # Log simulation start
-        db_service.log_simulation_event(
-            simulation.id,
-            "INFO",
-            f"Starting simulation for {request.aco_name}"
-        )
-        
-        # Update status to running
-        db_service.update_simulation_status(simulation.id, "running")
+        # Handle frontend format: { configuration: ACOConfiguration, iterations: number }
+        if "configuration" in request:
+            config = request["configuration"]
+            iterations = request.get("iterations", 10000)
+            
+            # Map frontend contract types to backend contract types
+            contract_type_mapping = {
+                "MSSP_BASIC_E": "mssp_basic_e",
+                "MSSP_ENHANCED": "mssp_enhanced",
+                "REACH_PROFESSIONAL": "aco_reach_professional",
+                "REACH_GLOBAL": "aco_reach_global"
+            }
+            
+            frontend_contract_type = config["contract_type"]
+            backend_contract_type = contract_type_mapping.get(frontend_contract_type, frontend_contract_type.lower())
+            
+            # Convert frontend format to backend format
+            simulation_request = ACOSimulationRequest(
+                aco_name=config["aco_name"],
+                contract_type=backend_contract_type,
+                simulation_years=1,
+                monte_carlo_iterations=iterations,
+                population=config["population"],
+                benchmark=config["benchmark"],
+                quality_score=config["quality_score"]
+            )
+        else:
+            # Handle direct ACOSimulationRequest format
+            simulation_request = ACOSimulationRequest(**request)
         
         # Run simulation
-        result = simulation_engine.run_simulation(request)
+        result = simulation_engine.run_simulation(simulation_request)
         
         # Add processing time
         processing_time = (time.time() - start_time) * 1000
         result.processing_time_ms = processing_time
         
-        # Store results
-        db_service.store_simulation_result(simulation.id, result)
-        
-        # Log completion
-        db_service.log_simulation_event(
-            simulation.id,
-            "INFO",
-            f"Completed simulation in {processing_time:.2f}ms"
-        )
-        
-        logger.info(f"Completed simulation for {request.aco_name} in {processing_time:.2f}ms")
+        logger.info(f"Completed simulation for {simulation_request.aco_name} in {processing_time:.2f}ms")
         return result
         
     except Exception as e:
         logger.error(f"Simulation error: {str(e)}")
-        if 'simulation' in locals():
-            db_service.update_simulation_status(simulation.id, "failed")
-            db_service.log_simulation_event(
-                simulation.id,
-                "ERROR",
-                f"Simulation failed: {str(e)}"
-            )
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=422, detail=str(e))
 
 @app.get("/api/benchmarks")
 async def get_benchmark_data(county_fips: str, contract_type: ContractType):
@@ -232,124 +249,6 @@ async def upload_cms_data(file: UploadFile = File(...)):
         logger.error(f"Upload error: {str(e)}")
         raise HTTPException(status_code=400, detail=str(e))
 
-@app.get("/api/results/{simulation_id}")
-async def get_simulation_results(
-    simulation_id: int,
-    db_service: DatabaseService = Depends(get_database_service)
-):
-    """
-    Retrieve simulation results by ID.
-    
-    Returns detailed simulation results including summary statistics,
-    risk metrics, and processing metadata.
-    """
-    try:
-        # Get simulation
-        simulation = db_service.get_simulation(simulation_id)
-        if not simulation:
-            raise HTTPException(status_code=404, detail="Simulation not found")
-        
-        # Get results
-        result = db_service.get_simulation_result(simulation_id)
-        if not result:
-            return {
-                "simulation_id": simulation_id,
-                "status": simulation.status,
-                "message": "Simulation in progress or no results available"
-            }
-        
-        return {
-            "simulation_id": simulation_id,
-            "simulation": simulation.to_dict(),
-            "results": {
-                "summary_statistics": result.summary_statistics,
-                "risk_metrics": result.risk_metrics,
-                "processing_time_ms": result.processing_time_ms,
-                "timestamp": result.timestamp.isoformat()
-            },
-            "status": simulation.status
-        }
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Error retrieving results: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.get("/api/simulations")
-async def list_simulations(
-    limit: int = 100,
-    offset: int = 0,
-    aco_name: Optional[str] = None,
-    contract_type: Optional[ContractType] = None,
-    db_service: DatabaseService = Depends(get_database_service)
-):
-    """List all simulations with optional filtering."""
-    try:
-        simulations = db_service.get_simulations(
-            limit=limit,
-            offset=offset,
-            aco_name=aco_name,
-            contract_type=contract_type.value if contract_type else None
-        )
-        
-        return {
-            "simulations": [sim.to_dict() for sim in simulations],
-            "total": len(simulations),
-            "limit": limit,
-            "offset": offset
-        }
-        
-    except Exception as e:
-        logger.error(f"Error listing simulations: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.get("/api/simulations/{simulation_id}")
-async def get_simulation(
-    simulation_id: int,
-    db_service: DatabaseService = Depends(get_database_service)
-):
-    """Get detailed information about a specific simulation."""
-    try:
-        simulation = db_service.get_simulation(simulation_id)
-        if not simulation:
-            raise HTTPException(status_code=404, detail="Simulation not found")
-        
-        return simulation.to_dict()
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Error retrieving simulation: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.get("/api/simulations/{simulation_id}/logs")
-async def get_simulation_logs(
-    simulation_id: int,
-    limit: int = 100,
-    db_service: DatabaseService = Depends(get_database_service)
-):
-    """Get logs for a specific simulation."""
-    try:
-        logs = db_service.get_simulation_logs(simulation_id, limit)
-        
-        return {
-            "simulation_id": simulation_id,
-            "logs": [
-                {
-                    "level": log.level,
-                    "message": log.message,
-                    "details": log.details,
-                    "timestamp": log.timestamp.isoformat()
-                }
-                for log in logs
-            ]
-        }
-        
-    except Exception as e:
-        logger.error(f"Error retrieving logs: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
 @app.get("/api/validate")
 async def validate_models():
     """
@@ -379,9 +278,13 @@ async def validate_models():
         return {
             "validations": validations,
             "overall_valid": all(validations.values()),
-            "timestamp": pd.Timestamp.now().isoformat()
+            "timestamp": datetime.now().isoformat()
         }
         
     except Exception as e:
         logger.error(f"Validation error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8000)

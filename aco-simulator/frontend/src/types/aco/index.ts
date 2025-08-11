@@ -4,10 +4,10 @@
  */
 
 export enum ContractType {
-  MSSP_BASIC_E = 'MSSP_BASIC_E',
-  MSSP_ENHANCED = 'MSSP_ENHANCED',
-  REACH_PROFESSIONAL = 'REACH_PROFESSIONAL',
-  REACH_GLOBAL = 'REACH_GLOBAL',
+  MSSP_BASIC_E = 'mssp_basic_e',
+  MSSP_ENHANCED = 'mssp_enhanced',
+  REACH_PROFESSIONAL = 'aco_reach_professional',
+  REACH_GLOBAL = 'aco_reach_global',
 }
 
 export enum BeneficiaryCategory {
@@ -58,16 +58,52 @@ export interface SimulationRequest {
 }
 
 export interface SimulationResults {
-  id: string;
-  configuration_id: string;
-  iterations: number;
-  financial_projections: FinancialProjections;
-  quality_impact: QualityImpact;
-  risk_adjustment: RiskAdjustmentFactors;
-  benchmark_comparison: BenchmarkComparison;
-  recommendations: ModelRecommendation[];
-  created_at: string;
-  completed_at: string;
+  aco_name: string;
+  contract_type: ContractType;
+  simulation_parameters: {
+    iterations: number;
+    confidence_level: number;
+    simulation_years: number;
+  };
+  summary_statistics: {
+    shared_savings: StatisticalSummary;
+    shared_losses: StatisticalSummary;
+    per_capita_expenditures: StatisticalSummary;
+    probability_of_savings: number;
+    expected_shared_savings: number;
+    expected_shared_losses: number;
+  };
+  risk_metrics: {
+    value_at_risk_95: {
+      savings: number;
+      losses: number;
+    };
+    conditional_value_at_risk_95: {
+      savings: number;
+      losses: number;
+    };
+    maximum_potential_loss: number;
+    maximum_potential_savings: number;
+  };
+  detailed_results: Array<{
+    iteration: number;
+    expenditures: any;
+    quality_adjusted_metrics: any;
+    financial_outcome: any;
+    random_variables: any;
+  }>;
+  timestamp: string;
+  processing_time_ms?: number;
+}
+
+export interface StatisticalSummary {
+  mean: number;
+  median: number;
+  std: number;
+  p5: number;
+  p25: number;
+  p75: number;
+  p95: number;
 }
 
 export interface FinancialProjections {

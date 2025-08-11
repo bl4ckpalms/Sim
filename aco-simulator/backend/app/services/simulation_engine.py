@@ -151,7 +151,7 @@ class ACOSimulationEngine:
             
             # Calculate shared savings/losses
             financial_outcome = self._calculate_financial_outcome(
-                request, quality_adjusted_metrics
+                request, expenditures, quality_adjusted_metrics
             )
             
             # Store iteration results
@@ -236,14 +236,14 @@ class ACOSimulationEngine:
             )
         }
     
-    def _calculate_financial_outcome(self, request: ACOSimulationRequest, 
-                                   metrics: Dict) -> Dict:
+    def _calculate_financial_outcome(self, request: ACOSimulationRequest,
+                                   expenditures: Dict, metrics: Dict) -> Dict:
         """Calculate shared savings/losses based on contract type."""
         
         return self.financial_calc.calculate_shared_savings(
             contract_type=request.contract_type,
             benchmark=metrics["quality_adjusted_benchmark"],
-            actual_expenditures=metrics["per_capita_expenditures"],
+            actual_expenditures=expenditures["per_capita_expenditures"],
             population=request.population.total_beneficiaries,
             quality_score=metrics["adjusted_quality_score"],
             minimum_savings_rate=request.minimum_savings_rate,

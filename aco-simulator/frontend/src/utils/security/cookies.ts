@@ -446,10 +446,14 @@ export function validateCookieSecurity(): { isValid: boolean; issues: string[] }
   
   // Test cookie functionality
   try {
-    const testCookieName = 'security_test';
-    const testValue = 'test_value';
+    const testCookieName = 'healthcare_security_test';
+    const testValue = 'test_value_' + Date.now();
     
-    setSecureCookie(testCookieName, testValue, CookieCategory.ESSENTIAL);
+    // Use a non-HTTP-only cookie for testing to avoid conflicts
+    setSecureCookie(testCookieName, testValue, CookieCategory.ESSENTIAL, {
+      httpOnly: false // Allow JavaScript access for testing
+    });
+    
     const retrievedValue = getSecureCookie(testCookieName);
     
     if (retrievedValue !== testValue) {

@@ -53,16 +53,16 @@ export default defineConfig(({ command, mode }) => {
         'gyroscope=()',
         'accelerometer=()'
       ].join(', '),
-      'Strict-Transport-Security': isDev ? undefined : 'max-age=31536000; includeSubDomains; preload',
+      ...(isDev ? {} : { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload' }),
       'Content-Security-Policy': [
         "default-src 'self'",
         isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self'", // unsafe-eval needed for Vite dev
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com",
         "img-src 'self' data: https:",
-        isDev 
-          ? "connect-src 'self' https://api.cms.gov https://fhir.cms.gov ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*"
-          : "connect-src 'self' https://api.cms.gov https://fhir.cms.gov",
+        isDev
+          ? "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://api.cms.gov https://fhir.cms.gov ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*"
+          : "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://api.cms.gov https://fhir.cms.gov",
         "object-src 'none'",
         "media-src 'self'",
         "frame-src 'none'",
@@ -80,7 +80,7 @@ export default defineConfig(({ command, mode }) => {
   build: {
     target: 'es2022',
     outDir: 'dist',
-    sourcemap: isDev ? true : false, // Never expose sourcemaps in production for healthcare
+    sourcemap: isDev ? 'inline' : false, // Use inline sourcemaps for dev, none for production
     minify: isProd ? 'terser' : false,
     chunkSizeWarningLimit: 500, // Stricter limit for healthcare apps
     cssCodeSplit: true,
@@ -127,7 +127,7 @@ export default defineConfig(({ command, mode }) => {
         sanitizeFileName: (name) => name.replace(/[<>:"/\\|?*]/g, '_'),
         // Asset naming for cache busting
         assetFileNames: (assetInfo) => {
-          const info = assetInfo.name.split('.');
+          const info = (assetInfo.name || 'asset').split('.');
           const ext = info[info.length - 1];
           if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(ext)) {
             return `assets/images/[name]-[hash][extname]`;

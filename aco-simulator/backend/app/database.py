@@ -7,19 +7,16 @@ and base model definitions for the ACO simulation platform.
 
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.pool import StaticPool
 import os
 from typing import Generator
 
 # Database configuration
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://aco_user:aco_password@localhost:5432/aco_simulator"
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# For development/testing, fallback to SQLite if PostgreSQL not available
-if os.getenv("ENVIRONMENT") == "development" and not os.getenv("DATABASE_URL"):
+# For development/testing, use SQLite by default
+if not DATABASE_URL:
     DATABASE_URL = "sqlite:///./aco_simulator.db"
 
 # Create engine with connection pooling
@@ -36,7 +33,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 # Create base class for models
 Base = declarative_base()
 
-def get_db() -> Generator:
+def get_db() -> Generator[Session, None, None]:
     """
     Database dependency for FastAPI endpoints.
     

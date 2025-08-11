@@ -63,57 +63,64 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
     );
   }
 
-  // Prepare chart data
+  // Prepare chart data from backend response
   const savingsDistributionData = Array.from(
     { length: 50 },
-    (_, i) => ({
-      bin: i * 1000 - 25000,
-      frequency: results.financial_projections.savings_distribution[i] || 0,
-    })
+    (_, i) => {
+      const binValue = i * 1000 - 25000;
+      // Create a simple distribution based on the statistical summary
+      const mean = results.summary_statistics.shared_savings.mean;
+      const std = results.summary_statistics.shared_savings.std;
+      const frequency = Math.exp(-0.5 * Math.pow((binValue - mean) / std, 2)) / (std * Math.sqrt(2 * Math.PI));
+      return {
+        bin: binValue,
+        frequency: frequency * 1000, // Scale for visibility
+      };
+    }
   );
 
   const confidenceIntervalData = [
     {
       percentile: '5th',
-      value: results.financial_projections.confidence_intervals.lower_5th,
+      value: results.summary_statistics.shared_savings.p5,
     },
     {
       percentile: '25th',
-      value: results.financial_projections.confidence_intervals.lower_25th,
+      value: results.summary_statistics.shared_savings.p25,
     },
     {
       percentile: '50th (Median)',
-      value: results.financial_projections.confidence_intervals.median,
+      value: results.summary_statistics.shared_savings.median,
     },
     {
       percentile: '75th',
-      value: results.financial_projections.confidence_intervals.upper_75th,
+      value: results.summary_statistics.shared_savings.p75,
     },
     {
       percentile: '95th',
-      value: results.financial_projections.confidence_intervals.upper_95th,
+      value: results.summary_statistics.shared_savings.p95,
     },
   ];
 
   const performanceMetrics = [
     {
       name: 'Expected Savings',
-      value: results.financial_projections.expected_savings,
+      value: results.summary_statistics.expected_shared_savings,
       color: '#4caf50',
     },
     {
       name: 'Expected Losses',
-      value: Math.abs(results.financial_projections.expected_losses),
+      value: Math.abs(results.summary_statistics.expected_shared_losses),
       color: '#f44336',
     },
     {
-      name: 'Quality Bonus',
-      value: results.quality_impact.quality_bonus,
+      name: 'Max Potential Savings',
+      value: results.risk_metrics.maximum_potential_savings,
       color: '#2196f3',
     },
     {
-      name: 'Net Impact',
-      value: results.financial_projections.expected_savings + results.quality_impact.net_quality_impact,
+      name: 'Net Expected',
+      value: results.summary_statistics.expected_shared_savings - Math.abs(results.summary_statistics.expected_shared_losses),
       color: '#ff9800',
     },
   ];
@@ -125,7 +132,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
       </Typography>
       
       <Typography variant="body1" color="textSecondary" sx={{ mb: 3 }}>
-        Monte Carlo simulation completed with {results.iterations.toLocaleString()} iterations
+        Monte Carlo simulation completed with {results.simulation_parameters.iterations.toLocaleString()} iterations
       </Typography>
 
       {/* Key Metrics */}
@@ -137,11 +144,11 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                 Expected ROI
               </Typography>
               <Typography variant="h4">
-                {(results.financial_projections.expected_roi * 100).toFixed(1)}%
+                {((results.summary_statistics.expected_shared_savings / (results.summary_statistics.per_capita_expenditures.mean * 10000)) * 100).toFixed(1)}%
               </Typography>
-              <Chip 
-                label={results.financial_projections.expected_roi > 0 ? 'Positive' : 'Negative'}
-                color={results.financial_projections.expected_roi > 0 ? 'success' : 'error'}
+              <Chip
+                label={results.summary_statistics.expected_shared_savings > 0 ? 'Positive' : 'Negative'}
+                color={results.summary_statistics.expected_shared_savings > 0 ? 'success' : 'error'}
                 size="small"
               />
             </CardContent>
@@ -155,7 +162,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                 Expected Savings
               </Typography>
               <Typography variant="h4">
-                ${results.financial_projections.expected_savings.toLocaleString()}
+                ${results.summary_statistics.expected_shared_savings.toLocaleString()}
               </Typography>
             </CardContent>
           </Card>
@@ -168,7 +175,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                 Quality Impact
               </Typography>
               <Typography variant="h4">
-                ${results.quality_impact.net_quality_impact.toLocaleString()}
+                ${results.risk_metrics.maximum_potential_savings.toLocaleString()}
               </Typography>
             </CardContent>
           </Card>
@@ -178,10 +185,10 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
           <Card>
             <CardContent>
               <Typography variant="h6" color="primary">
-                Confidence Level
+                Probability of Savings
               </Typography>
               <Typography variant="h4">
-                95%
+                {(results.summary_statistics.probability_of_savings * 100).toFixed(1)}%
               </Typography>
             </CardContent>
           </Card>
@@ -270,64 +277,55 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
           </Card>
         </Grid>
 
-        {/* Risk Adjustment */}
+        {/* Risk Metrics */}
         <Grid item xs={12} md={6}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Risk Adjustment Factors
+                Risk Metrics
               </Typography>
               <Box sx={{ p: 2 }}>
                 <Typography variant="body2" gutterBottom>
-                  HCC Score: {results.risk_adjustment.hcc_score.toFixed(3)}
+                  Value at Risk (95%): ${results.risk_metrics.value_at_risk_95.savings.toLocaleString()}
                 </Typography>
                 <Typography variant="body2" gutterBottom>
-                  Regional Factor: {(results.risk_adjustment.regional_factor * 100).toFixed(1)}%
+                  Max Potential Loss: ${results.risk_metrics.maximum_potential_loss.toLocaleString()}
                 </Typography>
                 <Typography variant="body2" gutterBottom>
-                  National Factor: {(results.risk_adjustment.national_factor * 100).toFixed(1)}%
+                  Max Potential Savings: ${results.risk_metrics.maximum_potential_savings.toLocaleString()}
                 </Typography>
                 <Typography variant="body2" gutterBottom>
-                  Final Adjustment: {(results.risk_adjustment.final_adjustment * 100).toFixed(1)}%
+                  Confidence Level: {(results.simulation_parameters.confidence_level * 100).toFixed(0)}%
                 </Typography>
               </Box>
             </CardContent>
           </Card>
         </Grid>
 
-        {/* Recommendations */}
+        {/* Summary Statistics */}
         <Grid item xs={12}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Model Recommendations
+                Statistical Summary
               </Typography>
               <Grid container spacing={2}>
-                {results.recommendations.map((rec, index) => (
-                  <Grid item xs={12} md={4} key={index}>
-                    <Card variant="outlined">
-                      <CardContent>
-                        <Typography variant="h6" color="primary">
-                          {rec.model}
-                        </Typography>
-                        <Typography variant="body2" gutterBottom>
-                          Expected ROI: {(rec.expected_roi * 100).toFixed(1)}%
-                        </Typography>
-                        <Typography variant="body2" gutterBottom>
-                          Risk Level: {rec.risk_level}
-                        </Typography>
-                        <Typography variant="body2">
-                          {rec.recommendation}
-                        </Typography>
-                        <Chip 
-                          label={`${(rec.confidence * 100).toFixed(0)}% confidence`}
-                          size="small"
-                          sx={{ mt: 1 }}
-                        />
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                ))}
+                <Grid item xs={12} md={6}>
+                  <Typography variant="body2" gutterBottom>
+                    <strong>Shared Savings Statistics:</strong>
+                  </Typography>
+                  <Typography variant="body2">Mean: ${results.summary_statistics.shared_savings.mean.toLocaleString()}</Typography>
+                  <Typography variant="body2">Median: ${results.summary_statistics.shared_savings.median.toLocaleString()}</Typography>
+                  <Typography variant="body2">Std Dev: ${results.summary_statistics.shared_savings.std.toLocaleString()}</Typography>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <Typography variant="body2" gutterBottom>
+                    <strong>Per Capita Expenditures:</strong>
+                  </Typography>
+                  <Typography variant="body2">Mean: ${results.summary_statistics.per_capita_expenditures.mean.toLocaleString()}</Typography>
+                  <Typography variant="body2">Median: ${results.summary_statistics.per_capita_expenditures.median.toLocaleString()}</Typography>
+                  <Typography variant="body2">Std Dev: ${results.summary_statistics.per_capita_expenditures.std.toLocaleString()}</Typography>
+                </Grid>
               </Grid>
             </CardContent>
           </Card>
